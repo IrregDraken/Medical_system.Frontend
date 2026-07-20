@@ -1,4 +1,4 @@
-import { Outlet, useRouter } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -13,10 +13,10 @@ export function PortalLayout({ role, children }: { role: Role; children?: ReactN
   useEffect(() => {
     if (loading) return;
     if (!session) {
-      router.navigate({ to: "/login" });
+      router.replace("/login");
     } else if (session.role !== role) {
       // wrong role — bounce to login
-      router.navigate({ to: "/login" });
+      router.replace("/login");
     }
   }, [loading, session, role, router]);
 
@@ -42,7 +42,7 @@ export function PortalLayout({ role, children }: { role: Role; children?: ReactN
               {role} Portal
             </div>
           </header>
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">{children ?? <Outlet />}</main>
+          <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </SidebarProvider>

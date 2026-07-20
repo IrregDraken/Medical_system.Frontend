@@ -1,4 +1,5 @@
-import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   User,
@@ -56,13 +57,13 @@ const ADMIN_ITEMS: Item[] = [
 export function RoleSidebar({ role }: { role: Role }) {
   const items =
     role === "patient" ? PATIENT_ITEMS : role === "doctor" ? DOCTOR_ITEMS : ADMIN_ITEMS;
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const pathname = usePathname();
   const { logout } = useAuth();
   const router = useRouter();
 
   const handleLogout = () => {
     logout();
-    router.navigate({ to: "/login" });
+    router.replace("/login");
   };
 
   return (
@@ -82,7 +83,7 @@ export function RoleSidebar({ role }: { role: Role }) {
                 return (
                   <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton asChild isActive={active}>
-                      <Link to={item.url}>
+                      <Link href={item.url}>
                         <item.icon className="h-4 w-4" />
                         <span>{item.title}</span>
                       </Link>
